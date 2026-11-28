@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReSystem — Form</title>
+<style>
+:root{--acc:#e7b8c6;--line:rgba(255,255,255,.2)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:#fff;min-height:100vh;
+background:radial-gradient(120% 80% at 100% 0%,rgba(122,34,58,.8),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(40,90,150,.5),transparent 60%),linear-gradient(135deg,#0b1730,#13254a 55%,#2a1a3a);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 120px}
+.eb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+h1{font-size:26px;margin:8px 0 10px}.intro{color:rgba(255,255,255,.8);line-height:1.5;font-size:15px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.who{display:grid;gap:10px;padding:14px;margin:18px 0}
+input,textarea{font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;margin-top:8px;min-height:84px}
+.sh{display:flex;align-items:center;gap:10px;margin:24px 0 10px}.sh span{width:30px;height:30px;border-radius:50%;background:#7a223a;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}.sh h2{font-size:18px;margin:0}
+.q{display:block;padding:14px;margin-bottom:10px}.qt{display:flex;gap:10px;font-size:15px;line-height:1.4}.qt b{color:var(--acc);min-width:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,23,48,.95);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:center}
+button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px 26px;cursor:pointer;background:var(--acc);color:#2a1a3a}
+.st{font-size:13px;color:rgba(255,255,255,.8)}.prog{font-size:13px;color:rgba(255,255,255,.6)}
+.done{padding:24px;text-align:center;font-size:18px;margin-top:30px}
+</style></head><body><div class="wrap" id="app"><div class="intro">Loading…</div></div>
+<div class="bar" id="bar" style="display:none"><span class="prog" id="prog"></span><button id="send">Send</button><span class="st" id="st"></span></div>
+<script>
+(function(){
+var p=new URLSearchParams(location.search),fid=(p.get("f")||"").replace(/[^a-z0-9-]/g,""),app=document.getElementById("app");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+fetch("/forms.json").then(function(r){return r.json()}).then(function(all){
+ var f=all[fid];if(!f){app.innerHTML="";app.appendChild(el("div","intro","Form not found."));return}
+ document.title=f.title;app.innerHTML="";app.appendChild(el("div","eb",f.eyebrow));app.appendChild(el("h1",null,f.title));app.appendChild(el("p","intro",f.intro));
+ var KEY="form-"+fid,saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+ var who=el("div","who glass"),labels={name:"Your name",company:"Company",email:"Email"};
+ f.whoFields.forEach(function(k){var i=el("input");i.placeholder=labels[k];i.dataset.w=k;i.value=(saved.who||{})[k]||"";who.appendChild(i)});app.appendChild(who);
+ var tas=[];
+ f.sections.forEach(function(s){var sh=el("div","sh");sh.appendChild(el("span",null,s.n));sh.appendChild(el("h2",null,s.t));app.appendChild(sh);
+  s.q.forEach(function(q){var l=el("label","q glass"),qt=el("div","qt");qt.appendChild(el("b",null,String(q[0])));qt.appendChild(el("span",null,q[1]));l.appendChild(qt);
+   var t=el("textarea");t.placeholder="Your answer";t.dataset.q=q[0];t.dataset.text=q[1];t.value=(saved.answers||{})[q[0]]||"";l.appendChild(t);app.appendChild(l);tas.push(t)})});
+ var bar=document.getElementById("bar");bar.style.display="flex";
+ function collect(){var w={};who.querySelectorAll("input").forEach(function(i){w[i.dataset.w]=i.value});var a={};tas.forEach(function(t){a[t.dataset.q]=t.value});return {who:w,answers:a}}
+ function prog(){document.getElementById("prog").textContent=tas.filter(function(t){return t.value.trim()}).length+" / "+tas.length}
+ document.addEventListener("input",function(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){};prog()});prog();
+ document.getElementById("send").onclick=function(){var b=this,st=document.getElementById("st");var d=collect();
+  if(!tas.some(function(t){return t.value.trim()})){st.textContent="Please answer at least one question.";return}
+  var qs={};tas.forEach(function(t){qs[t.dataset.q]=t.dataset.text});
+  b.disabled=true;st.textContent="Sending…";
+  fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:fid,who:d.who,answers:d.answers,questions:qs})})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){try{localStorage.removeItem(KEY)}catch(e){};app.innerHTML="";var dn=el("div","done glass","Thank you. Your answers have been received.");app.appendChild(dn);bar.style.display="none";window.scrollTo(0,0)})
+  .catch(function(){st.textContent="Not sent. Please try again.";b.disabled=false})};
+}).catch(function(){app.innerHTML="";app.appendChild(el("div","intro","Could not load the form."))});
+})();
+</script></body></html>
