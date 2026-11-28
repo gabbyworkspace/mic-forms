@@ -1,1 +1,340 @@
-{"acesbook": {"title": "AcesBook — G's choices", "eyebrow": "ReSystem · MCI-10 / MCI-14 · Test", "intro": "A few open choices on AcesBook. Answer from your phone and press Send. Jarvis reads the answers.", "whoFields": ["name"], "sections": [{"n": "1", "t": "Brand", "q": [[1, "Arabic brand form (G-02): do you have a preferred Arabic name or spelling for AcesBook?"], [2, "Brand book: who should prepare it (Preeyam, KITT, other)?"]]}, {"n": "2", "t": "Company and domain", "q": [[3, "Owning company and jurisdiction (G-06): which entity should own AcesBook?"], [4, "Domain acesbook.ae: may Manoj ask Footprint for the transfer code now?"]]}, {"n": "3", "t": "Community", "q": [[5, "Which zero-cost activity do you want first: poker school, play-money tables, casino-night style evening, founding-member list?"], [6, "Anything else you want to add?"]]}]}, "ddpharma": {"title": "Supplier Questionnaire — DD Pharma", "eyebrow": "ReSystem · Confidential", "intro": "Thank you for the time you have given us. To evaluate a long-term partnership seriously, we need the answers below, one by one. Where an answer is \"not available\" or \"not applicable\", please say so. This questionnaire is not an order, an offer or an agreement. Documents can be emailed to jarvis.resystem@gmail.com.", "whoFields": ["name", "company", "email"], "sections": [{"n": "1", "t": "Company and licences", "q": [[1, "Full legal name, registration number and country of each company in your group involved in supply."], [2, "Which entity would sign a supply contract with us?"], [3, "Your licences: manufacturing, wholesale, import/export, pharmacy. Please attach a copy of each licence, with its scope and expiry date."], [4, "Regulator(s) that supervise each licence."], [5, "Ownership: who owns your company, and are there any related parties we should know about?"]]}, {"n": "2", "t": "Manufacturing", "q": [[6, "For each product, do you manufacture it yourselves, outsource it, or distribute another company's product?"], [7, "Name, address and licence of each factory."], [8, "GMP certificate of each factory (attach), and the date of the last inspection."], [9, "Quality system: who releases each batch, and how?"], [10, "If manufacturing moved to another factory, what would change for us?"]]}, {"n": "3", "t": "Products — one sheet per product", "q": [[11, "Product name, active ingredient, concentration and form."], [12, "Regulatory status in the UAE and in each country where it is sold: registered medicine, medical device, cosmetic, supplement, or research only. Registration number where applicable."], [13, "Certificate of Analysis for a recent batch: identity, assay, purity; sterility and endotoxins where applicable. Please attach."], [14, "Stability data and shelf life."], [15, "Storage and cold-chain requirements."], [16, "Price per unit, minimum order quantity and lead time."], [17, "Which products are available today, and which only on request?"]]}, {"n": "4", "t": "Raw materials (development catalogue)", "q": [[18, "Which raw materials can you supply, with grade, source and analytical certificate?"], [19, "For each, the legal status of its use in the UAE and in the target countries."]]}, {"n": "5", "t": "Packaging and private label", "q": [[20, "Please quote each option separately, with setup cost, unit price, MOQ, lead time and artwork approval process: plain unit; applied label; outer box; printed device; batch and expiry printing; unique serial number; scratch code; QR authentication; branded online storefront."], [21, "Can products carry our brand, or \"Powered by\" a partner brand? Under whose licence?"], [22, "Who owns the artwork and the brand files?"]]}, {"n": "6", "t": "Intellectual property", "q": [[23, "Who owns the formulas, product dossiers and trademarks for each product?"], [24, "What could be licensed to us, and on what terms?"], [25, "Would supply continue if we changed manufacturer, or in case of a change of control?"], [26, "Is any exclusivity possible, by territory or channel? We are not asking for it now; we need to know the options."]]}, {"n": "7", "t": "Safety, complaints and recalls", "q": [[27, "Your procedure for complaints, adverse events and recalls."], [28, "Product liability insurance: insurer, coverage and limits."], [29, "Have any of your products been recalled, seized or refused at customs in the last three years?"]]}, {"n": "8", "t": "Digital tools", "q": [[30, "Your current ordering, QR/code authentication and traceability tools (for example the Stay Fit flow): who owns them, and are they live?"], [31, "Can you provide batch and serial data electronically?"]]}, {"n": "9", "t": "Commercial", "q": [[32, "Payment terms and currency."], [33, "Volume discounts, if any."], [34, "Delivery terms, logistics partners and countries you can ship to legally."], [35, "Relationship with Stay Fit: how do you see a separate B2B channel next to it?"]]}]}}
+{
+ "acesbook": {
+  "title": "AcesBook — G's choices",
+  "eyebrow": "ReSystem · MCI-10 / MCI-14 · Test",
+  "intro": "A few open choices on AcesBook. Answer from your phone and press Send. Jarvis reads the answers.",
+  "whoFields": [
+   "name"
+  ],
+  "sections": [
+   {
+    "n": "1",
+    "t": "Brand",
+    "q": [
+     [
+      1,
+      "Arabic brand form (G-02): do you have a preferred Arabic name or spelling for AcesBook?"
+     ],
+     [
+      2,
+      "Brand book: who should prepare it (Preeyam, KITT, other)?"
+     ]
+    ]
+   },
+   {
+    "n": "2",
+    "t": "Company and domain",
+    "q": [
+     [
+      3,
+      "Owning company and jurisdiction (G-06): which entity should own AcesBook?"
+     ],
+     [
+      4,
+      "Domain acesbook.ae: may Manoj ask Footprint for the transfer code now?"
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "t": "Community",
+    "q": [
+     [
+      5,
+      "Which zero-cost activity do you want first: poker school, play-money tables, casino-night style evening, founding-member list?"
+     ],
+     [
+      6,
+      "Anything else you want to add?"
+     ]
+    ]
+   }
+  ]
+ },
+ "ddpharma-full": {
+  "title": "Supplier Questionnaire — DD Pharma (full, round 2)",
+  "eyebrow": "ReSystem · Confidential",
+  "intro": "Thank you for the time you have given us. To evaluate a long-term partnership seriously, we need the answers below, one by one. Where an answer is \"not available\" or \"not applicable\", please say so. This questionnaire is not an order, an offer or an agreement. Documents can be emailed to jarvis.resystem@gmail.com.",
+  "whoFields": [
+   "name",
+   "company",
+   "email"
+  ],
+  "sections": [
+   {
+    "n": "1",
+    "t": "Company and licences",
+    "q": [
+     [
+      1,
+      "Full legal name, registration number and country of each company in your group involved in supply."
+     ],
+     [
+      2,
+      "Which entity would sign a supply contract with us?"
+     ],
+     [
+      3,
+      "Your licences: manufacturing, wholesale, import/export, pharmacy. Please attach a copy of each licence, with its scope and expiry date."
+     ],
+     [
+      4,
+      "Regulator(s) that supervise each licence."
+     ],
+     [
+      5,
+      "Ownership: who owns your company, and are there any related parties we should know about?"
+     ]
+    ]
+   },
+   {
+    "n": "2",
+    "t": "Manufacturing",
+    "q": [
+     [
+      6,
+      "For each product, do you manufacture it yourselves, outsource it, or distribute another company's product?"
+     ],
+     [
+      7,
+      "Name, address and licence of each factory."
+     ],
+     [
+      8,
+      "GMP certificate of each factory (attach), and the date of the last inspection."
+     ],
+     [
+      9,
+      "Quality system: who releases each batch, and how?"
+     ],
+     [
+      10,
+      "If manufacturing moved to another factory, what would change for us?"
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "t": "Products — one sheet per product",
+    "q": [
+     [
+      11,
+      "Product name, active ingredient, concentration and form."
+     ],
+     [
+      12,
+      "Regulatory status in the UAE and in each country where it is sold: registered medicine, medical device, cosmetic, supplement, or research only. Registration number where applicable."
+     ],
+     [
+      13,
+      "Certificate of Analysis for a recent batch: identity, assay, purity; sterility and endotoxins where applicable. Please attach."
+     ],
+     [
+      14,
+      "Stability data and shelf life."
+     ],
+     [
+      15,
+      "Storage and cold-chain requirements."
+     ],
+     [
+      16,
+      "Price per unit, minimum order quantity and lead time."
+     ],
+     [
+      17,
+      "Which products are available today, and which only on request?"
+     ]
+    ]
+   },
+   {
+    "n": "4",
+    "t": "Raw materials (development catalogue)",
+    "q": [
+     [
+      18,
+      "Which raw materials can you supply, with grade, source and analytical certificate?"
+     ],
+     [
+      19,
+      "For each, the legal status of its use in the UAE and in the target countries."
+     ]
+    ]
+   },
+   {
+    "n": "5",
+    "t": "Packaging and private label",
+    "q": [
+     [
+      20,
+      "Please quote each option separately, with setup cost, unit price, MOQ, lead time and artwork approval process: plain unit; applied label; outer box; printed device; batch and expiry printing; unique serial number; scratch code; QR authentication; branded online storefront."
+     ],
+     [
+      21,
+      "Can products carry our brand, or \"Powered by\" a partner brand? Under whose licence?"
+     ],
+     [
+      22,
+      "Who owns the artwork and the brand files?"
+     ]
+    ]
+   },
+   {
+    "n": "6",
+    "t": "Intellectual property",
+    "q": [
+     [
+      23,
+      "Who owns the formulas, product dossiers and trademarks for each product?"
+     ],
+     [
+      24,
+      "What could be licensed to us, and on what terms?"
+     ],
+     [
+      25,
+      "Would supply continue if we changed manufacturer, or in case of a change of control?"
+     ],
+     [
+      26,
+      "Is any exclusivity possible, by territory or channel? We are not asking for it now; we need to know the options."
+     ]
+    ]
+   },
+   {
+    "n": "7",
+    "t": "Safety, complaints and recalls",
+    "q": [
+     [
+      27,
+      "Your procedure for complaints, adverse events and recalls."
+     ],
+     [
+      28,
+      "Product liability insurance: insurer, coverage and limits."
+     ],
+     [
+      29,
+      "Have any of your products been recalled, seized or refused at customs in the last three years?"
+     ]
+    ]
+   },
+   {
+    "n": "8",
+    "t": "Digital tools",
+    "q": [
+     [
+      30,
+      "Your current ordering, QR/code authentication and traceability tools (for example the Stay Fit flow): who owns them, and are they live?"
+     ],
+     [
+      31,
+      "Can you provide batch and serial data electronically?"
+     ]
+    ]
+   },
+   {
+    "n": "9",
+    "t": "Commercial",
+    "q": [
+     [
+      32,
+      "Payment terms and currency."
+     ],
+     [
+      33,
+      "Volume discounts, if any."
+     ],
+     [
+      34,
+      "Delivery terms, logistics partners and countries you can ship to legally."
+     ],
+     [
+      35,
+      "Relationship with Stay Fit: how do you see a separate B2B channel next to it?"
+     ]
+    ]
+   }
+  ]
+ },
+ "ddpharma": {
+  "title": "Getting to know your business — DD Pharma",
+  "eyebrow": "ReSystem · Round 1 · about 10 minutes",
+  "intro": "Thank you for your time. A few simple questions about how your business works day to day. Answer by typing or by voice; skip anything you prefer not to answer. This is not an order, an offer or an agreement.",
+  "whoFields": [
+   "name",
+   "company",
+   "email"
+  ],
+  "sections": [
+   {
+    "n": "1",
+    "t": "Your products and customers",
+    "q": [
+     [
+      1,
+      "Which products do you sell today, and which are your best sellers?"
+     ],
+     [
+      2,
+      "Who buys from you today (for example clinics, gyms, pharmacies, online customers, distributors), and in which countries?"
+     ],
+     [
+      3,
+      "Roughly how many orders do you handle in a normal month?"
+     ]
+    ]
+   },
+   {
+    "n": "2",
+    "t": "How an order works",
+    "q": [
+     [
+      4,
+      "Walk us through a normal order: from the customer's request to delivery. Who does what?"
+     ],
+     [
+      5,
+      "What is your usual order size, and your minimum order quantity?"
+     ],
+     [
+      6,
+      "How long from order to delivery? Do you keep stock, or produce on order?"
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "t": "Prices, payment and shipping",
+    "q": [
+     [
+      7,
+      "Your price per unit for the main products, and any volume discounts."
+     ],
+     [
+      8,
+      "How do customers pay you today (methods and terms)?"
+     ],
+     [
+      9,
+      "How do you ship, to which countries, and who handles the logistics?"
+     ]
+    ]
+   },
+   {
+    "n": "4",
+    "t": "Working B2B together",
+    "q": [
+     [
+      10,
+      "If other brands or partners wanted to buy from you in volume, what would you need from us to make it easy for you?"
+     ],
+     [
+      11,
+      "Anything else you would like us to know?"
+     ]
+    ]
+   }
+  ]
+ }
+}
