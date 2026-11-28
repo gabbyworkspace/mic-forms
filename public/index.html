@@ -29,9 +29,9 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 fetch("/forms.json").then(function(r){return r.json()}).then(function(all){
  var f=all[fid];if(!f){app.innerHTML="";app.appendChild(el("div","eb","ReSystem"));app.appendChild(el("h1",null,"Forms"));
   if(fid)app.appendChild(el("p","intro","This form does not exist. Choose one below."));
-  Object.keys(all).forEach(function(k){var a=el("a",null,all[k].title);a.href="/?f="+k;a.style.cssText="display:block;padding:16px;margin:10px 0;border:1px solid #ccd;border-radius:10px;font-size:18px;text-decoration:none";app.appendChild(a)});
+  Object.keys(all).forEach(function(k){var a=el("a",null,all[k].title);a.href="/?f="+k;a.style.cssText="display:block;padding:16px;margin:10px 0;border:1px solid #ccd;border-radius:10px;font-size:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08)";app.appendChild(a)});
   app.appendChild(el("h1",null,"Mockups"));
-  [["reLAP — two flows (Option 1 simple page · Option 2 reCorporate)","/relap-mockup.html"]].forEach(function(m){var a=el("a",null,m[0]);a.href=m[1];a.style.cssText="display:block;padding:16px;margin:10px 0;border:1px solid #ccd;border-radius:10px;font-size:18px;text-decoration:none";app.appendChild(a)});return}
+  [["reLAP — two flows (Option 1 simple page · Option 2 reCorporate)","/relap-mockup.html"]].forEach(function(m){var a=el("a",null,m[0]);a.href=m[1];a.style.cssText="display:block;padding:16px;margin:10px 0;border:1px solid #ccd;border-radius:10px;font-size:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08)";app.appendChild(a)});return}
  document.title=f.title;app.innerHTML="";app.appendChild(el("div","eb",f.eyebrow));app.appendChild(el("h1",null,f.title));app.appendChild(el("p","intro",f.intro));
  var KEY="form-"+fid,saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
  var who=el("div","who glass"),labels={name:"Your name",company:"Company",email:"Email"};
