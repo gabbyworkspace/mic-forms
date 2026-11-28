@@ -25,7 +25,9 @@ button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;p
 var p=new URLSearchParams(location.search),fid=(p.get("f")||"").replace(/[^a-z0-9-]/g,""),app=document.getElementById("app");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 fetch("/forms.json").then(function(r){return r.json()}).then(function(all){
- var f=all[fid];if(!f){app.innerHTML="";app.appendChild(el("div","intro","Form not found."));return}
+ var f=all[fid];if(!f){app.innerHTML="";app.appendChild(el("div","eb","ReSystem"));app.appendChild(el("h1",null,"Forms"));
+  if(fid)app.appendChild(el("p","intro","This form does not exist. Choose one below."));
+  Object.keys(all).forEach(function(k){var a=el("a",null,all[k].title);a.href="/?f="+k;a.style.cssText="display:block;padding:16px;margin:10px 0;border:1px solid #ccd;border-radius:10px;font-size:18px;text-decoration:none";app.appendChild(a)});return}
  document.title=f.title;app.innerHTML="";app.appendChild(el("div","eb",f.eyebrow));app.appendChild(el("h1",null,f.title));app.appendChild(el("p","intro",f.intro));
  var KEY="form-"+fid,saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
  var who=el("div","who glass"),labels={name:"Your name",company:"Company",email:"Email"};
