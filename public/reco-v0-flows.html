@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RECO v0 — two flows: ChatGPT vs open-source LLM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:#fff;background:linear-gradient(135deg,#0b1730,#13254a 55%,#2a1a3a);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.eb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+h1{font-size:26px;margin:6px 0}h2{font-size:21px;margin:34px 0 4px}.sub{color:rgba(255,255,255,.78);font-size:15px;line-height:1.5;margin:0 0 14px;max-width:860px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#e7b8c6;color:#2a1a3a;margin-left:6px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.box{flex:1 1 170px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px;font-size:14px;line-height:1.45;position:relative}
+.box b{display:block;color:#e7b8c6;font-size:13px;margin-bottom:4px}
+.box.us{border-color:#e7b8c6}.box.ext{border-style:dashed}
+.arrow{display:flex;align-items:center;font-size:22px;color:#e7b8c6}
+@media(max-width:700px){.arrow{transform:rotate(90deg);justify-content:center;width:100%}}
+.legend{font-size:13px;color:rgba(255,255,255,.7);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left;vertical-align:top}th{color:#e7b8c6;font-size:13px}
+td:first-child{color:rgba(255,255,255,.7);width:24%}
+.note{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:14px}
+.note b{color:#e7b8c6}
+</style></head><body><div class="wrap">
+<div class="eb">ReSystem · MCI-07 RECO · M-14 · Proposal for discussion</div>
+<h1>RECO version 0 — two flows</h1>
+<p class="sub">Same goal in both: a user makes a request on our page, an AI answers, and the request and answer are saved encrypted in the user's own vault. What changes is <b>where the AI runs</b> and <b>who pays for it</b>. Pink border = ours · dashed = outside provider.</p>
+
+<h2>Flow A — User's own ChatGPT key <span class="tag">Fastest · least resources</span></h2>
+<div class="flow">
+<div class="box us"><b>1 · Front end</b>User opens RECO page, signs in with reID.</div><div class="arrow">→</div>
+<div class="box us"><b>2 · Key vault</b>First time only: user pastes own OpenAI API key. Stored encrypted, never shown again.</div><div class="arrow">→</div>
+<div class="box us"><b>3 · Our backend</b>Receives the request, runs our flow, unlocks the key for this call only.</div><div class="arrow">→</div>
+<div class="box ext"><b>4 · OpenAI (GPT)</b>Answers. Billed to the user's own OpenAI account.</div><div class="arrow">→</div>
+<div class="box us"><b>5 · User vault</b>Request + answer saved encrypted in the user's folder (Data Center S3). Shown to the user.</div>
+</div>
+<p class="legend">The request text is sent to OpenAI to get the answer. The stored copy lives with us, in the user's vault.</p>
+
+<h2>Flow B — Self-hosted open-source LLM <span class="tag">Most private · needs servers</span></h2>
+<div class="flow">
+<div class="box us"><b>1 · Front end</b>User opens RECO page, signs in with reID. No AI key needed.</div><div class="arrow">→</div>
+<div class="box us"><b>2 · Our backend</b>Receives the request, runs our flow.</div><div class="arrow">→</div>
+<div class="box us"><b>3 · Our LLM server</b>Open-source model (e.g. Llama, Mistral, Qwen) running on our own GPU server. Answers.</div><div class="arrow">→</div>
+<div class="box us"><b>4 · User vault</b>Request + answer saved encrypted in the user's folder (Data Center S3). Shown to the user.</div>
+</div>
+<p class="legend">Nothing leaves our servers. We pay for the GPU server, whoever uses it.</p>
+
+<h2>Side by side</h2>
+<table>
+<tr><th></th><th>A · User's ChatGPT key</th><th>B · Open-source LLM</th></tr>
+<tr><td>What we build</td><td>Page + reID login + encrypted key store + small backend + vault</td><td>Page + reID login + small backend + vault + LLM server setup and upkeep</td></tr>
+<tr><td>Who pays the AI</td><td>The user (own OpenAI bill)</td><td>We do (GPU server, monthly, even when idle)</td></tr>
+<tr><td>Privacy</td><td>Request passes through OpenAI; stored copy is ours</td><td>Everything stays on our servers</td></tr>
+<tr><td>Answer quality</td><td>High, current GPT models</td><td>Good, depends on model size and server power</td></tr>
+<tr><td>Speed to first version</td><td>Fastest: no AI infrastructure to run</td><td>Slower: server, model install, tuning, monitoring</td></tr>
+<tr><td>People needed</td><td>One backend developer</td><td>One backend developer + someone to run the GPU server</td></tr>
+<tr><td>Main risk</td><td>Users must have an OpenAI key; provider terms apply</td><td>Server cost and maintenance; weaker answers on small models</td></tr>
+<tr><td>Vault value (reVault)</td><td>Yes, from the stored copies</td><td>Yes, strongest: data never leaves us</td></tr>
+</table>
+
+<div class="note"><b>Suggestion:</b> build Flow A first, it is the quickest with the least resources and costs us no tokens. Design the backend so the AI is a plug-in: later, the same flow can switch to an open-source model (Flow B) for customers who need full privacy. <b>Passwords and keys</b> never go into any AI: they stay in the encrypted key store, unlocked through reID.</div>
+<div class="note"><b>Questions for Manoj:</b> 1. Which flow do you choose for version 0? 2. For Flow B, which server or GPU provider would you use, and the monthly cost? 3. What do you need to build your choice: people, tools, budget (G decides the budget)?</div>
+<p class="sub" style="margin-top:22px">Proposal only · not a live service · figures depend on Manoj's estimates.</p>
+</div></body></html>
