@@ -258,9 +258,9 @@
   ]
  },
  "ddpharma": {
-  "title": "Getting to know your business — DD Pharma",
-  "eyebrow": "ReSystem · Round 1 · about 10 minutes",
-  "intro": "Thank you for your time. A few simple questions about how your business works day to day. Answer by typing or by voice; skip anything you prefer not to answer. This is not an order, an offer or an agreement.",
+  "title": "Next step together — DD Pharma",
+  "eyebrow": "ReSystem · Round 1 · after our meeting",
+  "intro": "Thank you for the meeting. We already noted what you told us (your products and blends, Stay Fit, the customisation levels, the authentication codes and the commission idea). These are only the missing pieces we need to build the B2B side. Answer by typing or by voice; skip anything you prefer not to answer. This is not an order, an offer or an agreement.",
   "whoFields": [
    "name",
    "company",
@@ -269,65 +269,65 @@
   "sections": [
    {
     "n": "1",
-    "t": "Your products and customers",
+    "t": "Products",
     "q": [
      [
       1,
-      "Which products do you sell today, and which are your best sellers?"
+      "Your full product list today: each pen, its strength, and which ones are in stock now."
      ],
      [
       2,
-      "Who buys from you today (for example clinics, gyms, pharmacies, online customers, distributors), and in which countries?"
-     ],
-     [
-      3,
-      "Roughly how many orders do you handle in a normal month?"
+      "The list of raw materials you offered, so partners can create their own mix."
      ]
     ]
    },
    {
     "n": "2",
-    "t": "How an order works",
+    "t": "Costs and customisation",
     "q": [
      [
+      3,
+      "Your real unit cost to us for each product (the meeting example was 1,000 market price, 700 to partners, 300 commission)."
+     ],
+     [
       4,
-      "Walk us through a normal order: from the customer's request to delivery. Who does what?"
+      "Price and minimum order for each customisation level: plain pen, sticker, sticker + box, full (engraved or printed pen + box). We noted 1,000 / 500 / 200–300 pieces: please confirm."
      ],
      [
       5,
-      "What is your usual order size, and your minimum order quantity?"
-     ],
-     [
-      6,
-      "How long from order to delivery? Do you keep stock, or produce on order?"
+      "Cost of the authentication codes (QR or serial) per 10,000 codes, and of a branded app or storefront for a partner."
      ]
     ]
    },
    {
     "n": "3",
-    "t": "Prices, payment and shipping",
+    "t": "Daily operations",
     "q": [
      [
+      6,
+      "Lead time from order to delivery, for each customisation level."
+     ],
+     [
       7,
-      "Your price per unit for the main products, and any volume discounts."
+      "How many pens you can produce in a month."
      ],
      [
       8,
-      "How do customers pay you today (methods and terms)?"
+      "How customers pay you today, and how you would like us to pay you (terms and currency)."
      ],
      [
       9,
-      "How do you ship, to which countries, and who handles the logistics?"
+      "Which countries you ship to today, and who handles the logistics."
      ]
     ]
    },
    {
     "n": "4",
-    "t": "Working B2B together",
+    "t": "Working together",
     "q": [
      [
       10,
-      "If other brands or partners wanted to buy from you in volume, what would you need from us to make it easy for you?"
+      "Which of your companies would work with us on this (the UAE company or one of the other two)?"
      ],
      [
       11,
