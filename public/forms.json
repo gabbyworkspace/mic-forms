@@ -336,5 +336,223 @@
     ]
    }
   ]
+ },
+ "ddpharma-2": {
+  "title": "Products and working together — DD Pharma",
+  "eyebrow": "ReSystem · Round 2 · preview, nothing to fill in yet",
+  "intro": "This is the second round, shared now only so you can see what will come next. No need to fill it in yet. This is not an order, an offer or an agreement.",
+  "whoFields": [
+   "name",
+   "company",
+   "email"
+  ],
+  "sections": [
+   {
+    "n": "1",
+    "t": "Products — one sheet per product",
+    "q": [
+     [
+      1,
+      "Product name, active ingredient, concentration and form."
+     ],
+     [
+      2,
+      "Regulatory status in the UAE and in each country where it is sold: registered medicine, medical device, cosmetic, supplement, or research only. Registration number where applicable."
+     ],
+     [
+      3,
+      "Certificate of Analysis for a recent batch: identity, assay, purity; sterility and endotoxins where applicable. Please attach."
+     ],
+     [
+      4,
+      "Stability data and shelf life."
+     ],
+     [
+      5,
+      "Storage and cold-chain requirements."
+     ],
+     [
+      6,
+      "Price per unit, minimum order quantity and lead time."
+     ],
+     [
+      7,
+      "Which products are available today, and which only on request?"
+     ]
+    ]
+   },
+   {
+    "n": "2",
+    "t": "Raw materials (development catalogue)",
+    "q": [
+     [
+      8,
+      "Which raw materials can you supply, with grade, source and analytical certificate?"
+     ],
+     [
+      9,
+      "For each, the legal status of its use in the UAE and in the target countries."
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "t": "Packaging and private label",
+    "q": [
+     [
+      10,
+      "Please quote each option separately, with setup cost, unit price, MOQ, lead time and artwork approval process: plain unit; applied label; outer box; printed device; batch and expiry printing; unique serial number; scratch code; QR authentication; branded online storefront."
+     ],
+     [
+      11,
+      "Can products carry our brand, or \"Powered by\" a partner brand? Under whose licence?"
+     ],
+     [
+      12,
+      "Who owns the artwork and the brand files?"
+     ]
+    ]
+   },
+   {
+    "n": "4",
+    "t": "Digital tools",
+    "q": [
+     [
+      13,
+      "Your current ordering, QR/code authentication and traceability tools (for example the Stay Fit flow): who owns them, and are they live?"
+     ],
+     [
+      14,
+      "Can you provide batch and serial data electronically?"
+     ]
+    ]
+   },
+   {
+    "n": "5",
+    "t": "Commercial",
+    "q": [
+     [
+      15,
+      "Payment terms and currency."
+     ],
+     [
+      16,
+      "Volume discounts, if any."
+     ],
+     [
+      17,
+      "Delivery terms, logistics partners and countries you can ship to legally."
+     ],
+     [
+      18,
+      "Relationship with Stay Fit: how do you see a separate B2B channel next to it?"
+     ]
+    ]
+   }
+  ]
+ },
+ "ddpharma-3": {
+  "title": "Company, quality and safety — DD Pharma",
+  "eyebrow": "ReSystem · Round 3 · later",
+  "intro": "The third round, for when we move forward together. No need to fill it in yet. This is not an order, an offer or an agreement.",
+  "whoFields": [
+   "name",
+   "company",
+   "email"
+  ],
+  "sections": [
+   {
+    "n": "1",
+    "t": "Company and licences",
+    "q": [
+     [
+      1,
+      "Full legal name, registration number and country of each company in your group involved in supply."
+     ],
+     [
+      2,
+      "Which entity would sign a supply contract with us?"
+     ],
+     [
+      3,
+      "Your licences: manufacturing, wholesale, import/export, pharmacy. Please attach a copy of each licence, with its scope and expiry date."
+     ],
+     [
+      4,
+      "Regulator(s) that supervise each licence."
+     ],
+     [
+      5,
+      "Ownership: who owns your company, and are there any related parties we should know about?"
+     ]
+    ]
+   },
+   {
+    "n": "2",
+    "t": "Manufacturing",
+    "q": [
+     [
+      6,
+      "For each product, do you manufacture it yourselves, outsource it, or distribute another company's product?"
+     ],
+     [
+      7,
+      "Name, address and licence of each factory."
+     ],
+     [
+      8,
+      "GMP certificate of each factory (attach), and the date of the last inspection."
+     ],
+     [
+      9,
+      "Quality system: who releases each batch, and how?"
+     ],
+     [
+      10,
+      "If manufacturing moved to another factory, what would change for us?"
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "t": "Intellectual property",
+    "q": [
+     [
+      11,
+      "Who owns the formulas, product dossiers and trademarks for each product?"
+     ],
+     [
+      12,
+      "What could be licensed to us, and on what terms?"
+     ],
+     [
+      13,
+      "Would supply continue if we changed manufacturer, or in case of a change of control?"
+     ],
+     [
+      14,
+      "Is any exclusivity possible, by territory or channel? We are not asking for it now; we need to know the options."
+     ]
+    ]
+   },
+   {
+    "n": "4",
+    "t": "Safety, complaints and recalls",
+    "q": [
+     [
+      15,
+      "Your procedure for complaints, adverse events and recalls."
+     ],
+     [
+      16,
+      "Product liability insurance: insurer, coverage and limits."
+     ],
+     [
+      17,
+      "Have any of your products been recalled, seized or refused at customs in the last three years?"
+     ]
+    ]
+   }
+  ]
  }
 }
