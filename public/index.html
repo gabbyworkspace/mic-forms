@@ -18,6 +18,8 @@ textarea{resize:vertical;margin-top:8px;min-height:84px}
 button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px 26px;cursor:pointer;background:var(--acc);color:#2a1a3a}
 .st{font-size:13px;color:rgba(255,255,255,.8)}.prog{font-size:13px;color:rgba(255,255,255,.6)}
 .done{padding:24px;text-align:center;font-size:18px;margin-top:30px}
+.mic{display:flex;align-items:center;gap:8px;margin-top:8px}.mic button{padding:10px 16px;font-size:15px;background:rgba(255,255,255,.14);color:#fff;border:1px solid var(--line)}.mic button.on{background:#c0392b;border-color:#c0392b}.mic small{color:rgba(255,255,255,.7);font-size:13px}
+.lang{display:flex;gap:8px;margin:12px 0 0;align-items:center;font-size:14px;color:rgba(255,255,255,.8)}.lang button{padding:8px 14px;font-size:14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line)}.lang button.sel{background:var(--acc);color:#2a1a3a}
 </style></head><body><div class="wrap" id="app"><div class="intro">Loading…</div></div>
 <div class="bar" id="bar" style="display:none"><span class="prog" id="prog"></span><button id="send">Send</button><span class="st" id="st"></span></div>
 <script>
@@ -32,19 +34,42 @@ fetch("/forms.json").then(function(r){return r.json()}).then(function(all){
  var KEY="form-"+fid,saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
  var who=el("div","who glass"),labels={name:"Your name",company:"Company",email:"Email"};
  f.whoFields.forEach(function(k){var i=el("input");i.placeholder=labels[k];i.dataset.w=k;i.value=(saved.who||{})[k]||"";who.appendChild(i)});app.appendChild(who);
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,LANGS=[["en-US","English"],["it-IT","Italiano"],["ar-AE","العربية"]],lang=saved.lang||"en-US",audios=saved.audios||{};
+ var lg=el("div","lang");lg.appendChild(el("span",null,"Voice language:"));LANGS.forEach(function(L){var b=el("button",null,L[1]);b.type="button";if(L[0]==lang)b.className="sel";b.onclick=function(){lang=L[0];lg.querySelectorAll("button").forEach(function(x){x.className=""});b.className="sel";save()};lg.appendChild(b)});app.appendChild(lg);
+ var active=null;
+ function micFor(t){var m=el("div","mic"),b=el("button",null,"🎤 Speak"),info=el("small");b.type="button";m.appendChild(b);m.appendChild(info);
+  if(audios[t.dataset.q])info.textContent="Voice answer saved ✓";
+  if(SR){var r=null;b.onclick=function(e){e.preventDefault();if(r){r.stop();return}if(active)active.stop();
+    r=new SR();r.lang=lang;r.continuous=true;r.interimResults=true;var base=t.value?t.value.replace(/\s*$/," "):"";
+    r.onresult=function(ev){var fin="",tmp="";for(var i=0;i<ev.results.length;i++){if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript;else tmp+=ev.results[i][0].transcript}t.value=base+fin+tmp;save()};
+    r.onerror=function(ev){info.textContent=ev.error=="not-allowed"?"Allow the microphone to speak.":"Voice stopped. Tap Speak again."};
+    r.onend=function(){r=null;active=null;b.className="";b.textContent="🎤 Speak";save()};
+    r.start();active=r;b.className="on";b.textContent="■ Stop";info.textContent="Listening… speak now"}}
+  else if(window.MediaRecorder&&navigator.mediaDevices){var rec=null,chunks=[];b.onclick=function(e){e.preventDefault();
+    if(rec){rec.stop();return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=function(ev){chunks.push(ev.data)};
+     rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});rec=null;b.className="";b.textContent="🎤 Speak";info.textContent="Uploading…";
+      var bl=new Blob(chunks,{type:chunks[0]&&chunks[0].type||"audio/webm"});
+      if(bl.size>3500000){info.textContent="Too long. Please keep it under 3 minutes.";return}
+      var fr=new FileReader();fr.onload=function(){fetch("/api/audio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:fid,q:t.dataset.q,lang:lang,type:bl.type,data:String(fr.result).split(",")[1]})})
+       .then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){audios[t.dataset.q]=j.id;info.textContent="Voice answer saved ✓ (it will be transcribed)";save()}).catch(function(){info.textContent="Upload failed. Try again."})};fr.readAsDataURL(bl)};
+     rec.start();b.className="on";b.textContent="■ Stop";info.textContent="Recording…"}).catch(function(){info.textContent="Allow the microphone to speak."})}}
+  else{b.style.display="none"}
+  return m}
  var tas=[];
  f.sections.forEach(function(s){var sh=el("div","sh");sh.appendChild(el("span",null,s.n));sh.appendChild(el("h2",null,s.t));app.appendChild(sh);
-  s.q.forEach(function(q){var l=el("label","q glass"),qt=el("div","qt");qt.appendChild(el("b",null,String(q[0])));qt.appendChild(el("span",null,q[1]));l.appendChild(qt);
-   var t=el("textarea");t.placeholder="Your answer";t.dataset.q=q[0];t.dataset.text=q[1];t.value=(saved.answers||{})[q[0]]||"";l.appendChild(t);app.appendChild(l);tas.push(t)})});
+  s.q.forEach(function(q){var l=el("div","q glass"),qt=el("div","qt");qt.appendChild(el("b",null,String(q[0])));qt.appendChild(el("span",null,q[1]));l.appendChild(qt);
+   var t=el("textarea");t.placeholder="Your answer";t.dataset.q=q[0];t.dataset.text=q[1];t.value=(saved.answers||{})[q[0]]||"";l.appendChild(t);l.appendChild(micFor(t));app.appendChild(l);tas.push(t)})});
  var bar=document.getElementById("bar");bar.style.display="flex";
- function collect(){var w={};who.querySelectorAll("input").forEach(function(i){w[i.dataset.w]=i.value});var a={};tas.forEach(function(t){a[t.dataset.q]=t.value});return {who:w,answers:a}}
+ function collect(){var w={};who.querySelectorAll("input").forEach(function(i){w[i.dataset.w]=i.value});var a={};tas.forEach(function(t){a[t.dataset.q]=t.value});return {who:w,answers:a,lang:lang,audios:audios}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){};prog()}
  function prog(){document.getElementById("prog").textContent=tas.filter(function(t){return t.value.trim()}).length+" / "+tas.length}
  document.addEventListener("input",function(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){};prog()});prog();
  document.getElementById("send").onclick=function(){var b=this,st=document.getElementById("st");var d=collect();
-  if(!tas.some(function(t){return t.value.trim()})){st.textContent="Please answer at least one question.";return}
+  if(!tas.some(function(t){return t.value.trim()})&&!Object.keys(audios).length){st.textContent="Please answer at least one question.";return}
   var qs={};tas.forEach(function(t){qs[t.dataset.q]=t.dataset.text});
   b.disabled=true;st.textContent="Sending…";
-  fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:fid,who:d.who,answers:d.answers,questions:qs})})
+  fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:fid,who:d.who,answers:d.answers,audios:audios,lang:lang,questions:qs})})
   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){try{localStorage.removeItem(KEY)}catch(e){};app.innerHTML="";var dn=el("div","done glass","Thank you. Your answers have been received.");app.appendChild(dn);bar.style.display="none";window.scrollTo(0,0)})
   .catch(function(){st.textContent="Not sent. Please try again.";b.disabled=false})};
 }).catch(function(){app.innerHTML="";app.appendChild(el("div","intro","Could not load the form."))});
